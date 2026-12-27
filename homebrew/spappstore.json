@@ -16,6 +16,20 @@
       "ihu": [
         "3.2"
       ]
+    },
+    {
+      "id": "0x000000E8",
+      "name": "Sensus Dashboard",
+      "version": "0.1.0-beta",
+      "versionCode": 1,
+      "summary": "Beta: segnali Sensus grezzi; non testata in auto",
+      "author": "xamul-it",
+      "url": "packages/0x000000E8-0.1.0-beta.zip",
+      "size": 43488,
+      "sha256": "468c76a565444b67b4d98438dc1fabaa70fe75e6aa505bf48e486fea3782e667",
+      "ihu": [
+        "3.2"
+      ]
     }
   ]
 }
