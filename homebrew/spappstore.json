@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "Android Auto+ Radio Lab",
+  "discoverable": false,
+  "apps": [
+    {
+      "id": "0x000000E9",
+      "name": "Android Auto+ Radio Lab",
+      "version": "3.1.0-radio-lab.1",
+      "versionCode": 31,
+      "summary": "Experimental Android Auto+ audio routing for IHU 3.2",
+      "author": "xamul-it",
+      "url": "packages/0x000000E9-3.1.0-radio-lab.1.zip",
+      "size": 824054,
+      "sha256": "76f8a069f144f913b1f91c0188e70956053098df3a184139b8f8d324e6859bfd",
+      "ihu": [
+        "3.2"
+      ]
+    }
+  ]
+}
