@@ -20,15 +20,27 @@
     {
       "id": "0x000000E8",
       "name": "Sensus Dashboard",
-      "version": "0.1.0-beta",
-      "versionCode": 1,
-      "summary": "Beta: segnali Sensus grezzi; non testata in auto",
+      "version": "0.1.1-beta",
+      "versionCode": 2,
+      "summary": "Beta: velocità e marcia candidate, non verificate in auto",
       "author": "xamul-it",
-      "url": "packages/0x000000E8-0.1.0-beta.zip",
-      "size": 43488,
-      "sha256": "468c76a565444b67b4d98438dc1fabaa70fe75e6aa505bf48e486fea3782e667",
+      "url": "packages/0x000000E8-0.1.1-beta.zip",
+      "size": 43696,
+      "sha256": "263f48d91fbd18131a125bd98912f9938675d8ff125b5543991753b9ae718c1c",
       "ihu": [
         "3.2"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0-beta",
+          "versionCode": 1,
+          "url": "packages/0x000000E8-0.1.0-beta.zip",
+          "size": 43488,
+          "sha256": "468c76a565444b67b4d98438dc1fabaa70fe75e6aa505bf48e486fea3782e667",
+          "ihu": [
+            "3.2"
+          ]
+        }
       ]
     }
   ]
