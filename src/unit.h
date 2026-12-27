@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define APP_FOLDER L"AAProdigy"                        /* in the log folder all apps share, and on a USB stick with settings */
+#define APP_FOLDER L"AAProdigyRadioLab"                /* separate USB settings and logs from the original app */
 
 /* ---- log.c ---- */
 void log_start(const wchar_t *program);                /* L"view": data\logs\view-NNNN.log, and view.log in the shared folder */
