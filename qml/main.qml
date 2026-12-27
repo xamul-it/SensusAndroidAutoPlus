@@ -67,6 +67,8 @@ Item {
     property int radioGuidance: 1
     property int audioManifest: -1
     property int audioReported: -1
+    property int categoryManifest: -1
+    property int categoryReported: -1
     property int display: 2
     property int fullScreen: 1                     // by itself, when it is opened and when the car starts
     property int oldUnit: 0                        // 1: an IHU 3.0
@@ -315,7 +317,7 @@ Item {
             width: parent.width; spacing: 16
             Text { text: "Audio test"; color: plane.ink; font.pixelSize: 38 }
             Card {
-                width: parent.width; height: 190
+                width: parent.width; height: 275
                 Column {
                     anchors { fill: parent; margins: 20 }
                     spacing: 8
@@ -325,12 +327,17 @@ Item {
                            color: plane.audioManifest >= 0 && plane.audioReported >= 0 && plane.audioManifest !== plane.audioReported ? plane.wrong : plane.soft
                            text: plane.audioManifest < 0 || plane.audioReported < 0 ? "Comparison unavailable" : plane.audioManifest === plane.audioReported ? "Priorities match" : "MISMATCH: Sensus has not applied the manifest value" }
                     Text { text: "2 = navigation; 3 = telephone"; color: plane.soft; font.pixelSize: 20 }
+                    Text { text: "Category: manifest " + (plane.categoryManifest < 0 ? "?" : plane.categoryManifest) + "; Sensus startup " + (plane.categoryReported < 0 ? "?" : plane.categoryReported); color: plane.ink; font.pixelSize: 22 }
+                    Text { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 20
+                           color: plane.categoryManifest >= 0 && plane.categoryReported >= 0 && plane.categoryManifest !== plane.categoryReported ? plane.wrong : plane.soft
+                           text: plane.categoryManifest < 0 || plane.categoryReported < 0 ? "Category comparison unavailable" : plane.categoryManifest === plane.categoryReported ? "Category matches at startup" : "Category MISMATCH at startup" }
+                    Text { text: "0 Nav, 1 Media, 2 Phone, 3 Other"; color: plane.soft; font.pixelSize: 20 }
                 }
             }
             Flip { objectName: "guidanceOverRadio"; width: parent.width; height: 110; name: "Guidance over radio"; now: plane.radioGuidance
                    hint: "Applied to the next voice focus request"; onPicked: plane.command(16, value) }
             Text { width: parent.width; wrapMode: Text.WordWrap; color: plane.soft; font.pixelSize: 22
-                   text: "Music is disabled. Change audio priority using the corresponding build; restart or reinstall may be required. Microphone and driver display are in Settings." }
+                   text: "Music is disabled. Category and priority require another build; restart or reinstall may be required. Microphone and driver display are in Settings." }
         }
         Item {
             visible: plane.leaf === 2

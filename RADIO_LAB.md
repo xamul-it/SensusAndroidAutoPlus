@@ -14,7 +14,14 @@ priority 2 (navigation) and 3 (telephone):
 python -m pip install ziglang
 python build.py package
 RADIO_LAB_AUDIO_PRIORITY=3 python build.py package
+RADIO_LAB_CATEGORY=2 RADIO_LAB_AUDIO_PRIORITY=3 python build.py package
 ```
+
+`RADIO_LAB_CATEGORY` independently chooses application category: 0 navigation,
+1 media, 2 telephone, 3 other (default). `RADIO_LAB_AUDIO_PRIORITY` chooses 2
+navigation (default) or 3 telephone. These are build-time choices, not switches
+in the app. The Audio page displays the manifest and Sensus startup category;
+whether the startup category is reliably reported on this unit remains untested.
 
 Each build writes to `build/pkg/` and replaces the previous package there.
 These are mutually exclusive variants of the same package. Changing mode requires

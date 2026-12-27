@@ -31,12 +31,19 @@ non è ancora modificabile dall'interfaccia.
 
 ## 3. Navigazione e radio
 
+La categoria si imposta solo creando una build: 0 navigazione, 1 multimedia,
+2 telefono, 3 altro. La scheda Audio riporta categoria nel manifest e valore
+fornito da Sensus all'avvio, con avviso in caso di disallineamento. Annotare
+anche se il valore non è disponibile o non sembra attendibile. Iniziare con
+categoria 3; per ogni altra categoria provare prima visibilità, navigatore Volvo
+e HUD. Categoria e priorità audio sono parametri diversi: registra entrambi.
+
 Per ogni priorità effettivamente letta da Sensus (2 e 3), ripeti la tabella con
 FM e DAB, con Guidance over radio attiva e disattiva:
 
-| Priorità Sensus | Sorgente | Guidance | Schermo Lab visibile? | Radio continua? | Voce Waze/Maps? | Radio si abbassa e torna? | Volvo e HUD ancora attivi? |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |
+| Categoria manifest/Sensus | Priorità manifest/Sensus | Sorgente | Guidance | Schermo Lab visibile? | Radio continua? | Voce Waze/Maps? | Radio si abbassa e torna? | Volvo e HUD ancora attivi? |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |  |
 
 Attendi un'indicazione reale o usa una simulazione offerta dal navigatore;
 annota anche ritardi, interruzioni permanenti e ripristino dopo la frase.

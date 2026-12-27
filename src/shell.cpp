@@ -95,6 +95,7 @@ static int button(int qt_key)
 }
 
 static bool same(const char *a, const char *b) { while (*a && *a == *b) a++, b++; return *a == *b; }
+static int category_startup = -1;
 
 /* ---- the handshake --------------------------------------------------------------- */
 
@@ -428,6 +429,8 @@ private:
     set("resolution", g_set.resolution); set("fps", g_set.fps); set("size", g_set.size); set("dpi", g_set.dpi); set("dpiNormal", session_dpi_normal()); set("oldUnit", ihu30()); set("mapHeld", old_unit() ? clusterout_held() : plane_held()); set("night0", g_set.night); set("mic", g_set.mic); set("wireless", g_set.wireless); set("display", g_set.display); set("map", g_set.map); set("fullScreen", g_set.full);
     set("version", APP_VERSION);
     set("radioGuidance", g_set.radio_guidance);
+    set("categoryManifest", lab_manifest_value("ApplicationCategory"));
+    set("categoryReported", category_startup);
   }
 
   void watch()
@@ -529,6 +532,7 @@ AutoShell *shell_start(QQuickView *view)
     link_signal(sysui->object(), "2notifyWillSetWidgetState()", shell, "1onWill()", "notifyWillSetWidgetState");
     link_signal(sysui->object(), "2notifyDidSetWidgetState()", shell, "1onDid()", "notifyDidSetWidgetState");
     SystemUI_StartUpInfo st = sysui->requestGetStartUpInformation();
+    category_startup = st.appCategory <= 3 ? (int)st.appCategory : -1;
     LOG("[view] start-up info: resume=%u category=%u audio=%u", st.isResume, st.appCategory, st.audioPriority);
     if (st.isResume & 0xFF) shell->startedByCar("started by the car");      /* one byte; the others are not set by the unit */
     sysui->requestSwitchImageOperationOnTile(true);
