@@ -64,6 +64,9 @@ Item {
     property int night0: 0                         // the colours of Android Auto itself, not of these pages
     property int mic: 1
     property int wireless: 1
+    property int radioGuidance: 1
+    property int audioManifest: -1
+    property int audioReported: -1
     property int display: 2
     property int fullScreen: 1                     // by itself, when it is opened and when the car starts
     property int oldUnit: 0                        // 1: an IHU 3.0
@@ -307,6 +310,28 @@ Item {
         }
 
         // -- the last lines of the log --
+        Column {
+            objectName: "audioTests"; visible: plane.leaf === 3
+            width: parent.width; spacing: 16
+            Text { text: "Audio test"; color: plane.ink; font.pixelSize: 38 }
+            Card {
+                width: parent.width; height: 190
+                Column {
+                    anchors { fill: parent; margins: 20 }
+                    spacing: 8
+                    Text { text: "Manifest priority: " + (plane.audioManifest < 0 ? "unknown" : plane.audioManifest); color: plane.ink; font.pixelSize: 25 }
+                    Text { text: "Sensus priority: " + (plane.audioReported < 0 ? "unknown" : plane.audioReported); color: plane.ink; font.pixelSize: 25 }
+                    Text { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 22
+                           color: plane.audioManifest >= 0 && plane.audioReported >= 0 && plane.audioManifest !== plane.audioReported ? plane.wrong : plane.soft
+                           text: plane.audioManifest < 0 || plane.audioReported < 0 ? "Comparison unavailable" : plane.audioManifest === plane.audioReported ? "Priorities match" : "MISMATCH: Sensus has not applied the manifest value" }
+                    Text { text: "2 = navigation; 3 = telephone"; color: plane.soft; font.pixelSize: 20 }
+                }
+            }
+            Flip { objectName: "guidanceOverRadio"; width: parent.width; height: 110; name: "Guidance over radio"; now: plane.radioGuidance
+                   hint: "Applied to the next voice focus request"; onPicked: plane.command(16, value) }
+            Text { width: parent.width; wrapMode: Text.WordWrap; color: plane.soft; font.pixelSize: 22
+                   text: "Music is disabled. Change audio priority using the corresponding build; restart or reinstall may be required. Microphone and driver display are in Settings." }
+        }
         Item {
             visible: plane.leaf === 2
             anchors.fill: parent
@@ -330,12 +355,12 @@ Item {
         Row {
             anchors.fill: parent
             Repeater {
-                model: ["home", "settings", "log"]
+                model: ["home", "settings", "log", "settings"]
                 Item {
-                    width: plane.safeWidth / 3; height: 100
+                    width: plane.safeWidth / 4; height: 100
                     Rectangle { x: (parent.width - width) / 2; y: 9; width: 116; height: 52; radius: 26; color: plane.leaf === index ? plane.chosen : page.touched === index ? plane.raised : "transparent" }
                     Image { x: (parent.width - width) / 2; y: 15; width: 40; height: 40; smooth: true; source: "icons/" + modelData + ".png" }
-                    Text { y: 65; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: ["Home", "Settings", "Log"][index]; font.pixelSize: 20; font.bold: plane.leaf === index; color: plane.leaf === index ? plane.ink : plane.soft }
+                    Text { y: 65; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: ["Home", "Settings", "Log", "Audio"][index]; font.pixelSize: 20; font.bold: plane.leaf === index; color: plane.leaf === index ? plane.ink : plane.soft }
                     MouseArea { anchors.fill: parent; onPressed: page.touched = index; onReleased: page.touched = -1; onCanceled: page.touched = -1; onClicked: { plane.leaf = index; if (index === 0 && plane.stage !== 6 && plane.pages) plane.command(13, 0); } }
                 }
             }

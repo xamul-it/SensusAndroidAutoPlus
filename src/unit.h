@@ -158,6 +158,7 @@ void sound_stream(int stream, int on);
 void sound_focus(int wish);                            /* the phone's: AA_EV_AUDIO_FOCUS */
 void sound_quiet(void);                                /* the session is over */
 extern volatile int sound_ours;
+extern volatile int sound_priority_reported, sound_priority_manifest;
 int sound_mic_ours(void);                              /* 0: the car has it, or has taken it back */
 int sound_mic(int on);                                 /* asks the car for its microphone, or gives it back; 1: it is ours */
 void mic_start(void);
