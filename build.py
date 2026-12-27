@@ -23,6 +23,10 @@ import toolchain  # noqa: E402
 
 SDK, OUT, SRC, CORE, BR = (os.path.join(HERE, *p) for p in (("ihu", "openihu"), ("build",), ("src",), ("core",), ("third_party", "bearssl")))
 CONF = manifest.read_conf(os.path.join(HERE, "app.conf"))
+priority = os.environ.get("RADIO_LAB_AUDIO_PRIORITY", CONF["AudioPriority"])
+if priority not in ("2", "3"):
+    sys.exit("RADIO_LAB_AUDIO_PRIORITY must be 2 (navigation) or 3 (telephone)")
+CONF["AudioPriority"] = priority
 SERVICE = "AAProdigyService.exe"
 # BearSSL without anything of the operating system: the random numbers come from src/session.c, and there is no clock
 BR_FLAGS = "-w -DBR_USE_WIN32_RAND=0 -DBR_USE_WIN32_TIME=0 -DBR_USE_UNIX_TIME=0 -DBR_USE_URANDOM=0 -DBR_USE_GETENTROPY=0 -DBR_LE_UNALIGNED=0 -DBR_BE_UNALIGNED=0".split()

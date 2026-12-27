@@ -199,12 +199,11 @@ static void wishes(void)
   wish_new = 0;
   LOG("[sound] the phone %s", w == 1 ? "wants the sound" : w == 2 ? "wants the sound for a moment" : w == 3 ? "wants to speak over other sound" : "gives the sound back");
   if (w == 1) {
-    if (!sound_ours && resources) { int r = ask(resources) & 0xFF; for (int i = 0; i < 20 && !sound_ours; i++) Sleep(25); LOG("[sound] asked the car for its sound: %d, it is %s", r, sound_ours ? "ours" : "another's"); }
-    music_wanted = 1;
-    answer(sound_ours ? AA_FOCUS_GAIN : AA_FOCUS_LOSS, 0);
+    music_wanted = 0;
+    LOG("[sound] Radio Lab declines music focus; the entertainment source is left alone");
+    answer(AA_FOCUS_LOSS, 0);
   } else if (w == 2 || w == 3) {
-    if (sound_ours) { answer(w == 2 ? AA_FOCUS_GAIN_TRANSIENT : AA_FOCUS_GUIDANCE, 0); return; }
-    if (g_set.radio_guidance && ask_info && !info_ours) { int r = ask_info(resources) & 0xFF; for (int i = 0; i < 12 && !info_ours; i++) Sleep(25); LOG("[sound] asked the car for its second output: %d, it is %s", r, info_ours ? "ours" : "not ours"); }
+    if (g_set.radio_guidance && resources && ask_info && !info_ours) { int r = ask_info(resources) & 0xFF; for (int i = 0; i < 12 && !info_ours; i++) Sleep(25); LOG("[sound] asked the car for its second output: %d, it is %s", r, info_ours ? "ours" : "not ours"); }
     info_kept = info_ours;
     answer(!info_ours ? AA_FOCUS_LOSS : w == 2 ? AA_FOCUS_GAIN_TRANSIENT : AA_FOCUS_GUIDANCE, 0);
   } else {
@@ -252,7 +251,7 @@ static int play_on(int music)
       if (GetTickCount() - asked > 1000) { ask(resources); asked = GetTickCount(); }
       if (!sound_ours) break;
     } else {
-      if (sound_ours || !info_ours) break;
+      if (!info_ours) break;
       if (speaking() || info_kept) idle = GetTickCount();
       if (GetTickCount() - idle > 1500) break;
     }
@@ -285,7 +284,7 @@ static DWORD sound_thread(void *unused)
     WaitForSingleObject(wake, 100);
     if (!ready) { if (wish_new) { wish_new = 0; answer(AA_FOCUS_LOSS, 0); } continue; }
     wishes();
-    int music = sound_ours && music_wanted, second = !sound_ours && info_ours;
+    int music = 0, second = info_ours;
     if (failed > 5) { music = second = 0; }
     if (music) {
       failed = play_on(1) ? 0 : failed + 1;

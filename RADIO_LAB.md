@@ -1,23 +1,40 @@
-# Android Auto+ Radio Lab
+# Android Auto+ Radio Lab — experimental IHU 3.2 app
 
-Experimental IHU 3.2 build based on upstream commit `3da3109`. It tests whether
-category 3 allows the app to remain visible alongside FM/DAB. The upstream
-`guidance_over_radio` setting already defaults to 1; it can be set to 0 or 1
-using `AAProdigyRadioLab/settings.txt` on USB. Audio focus handling is otherwise
-unchanged: a music focus request can still take the radio's entertainment output.
+This untested experiment, based on upstream commit `3da3109`, uses category 3
+and declines music focus instead of requesting the entertainment output.
+Guidance and voice requests try the infotainment output. The original code mixes
+both voice streams there. It is not yet known whether the phone sends calls and
+guidance with compatible focus requests, or whether the unit grants the output
+and preserves the radio, built-in navigation and HUD. Calls are not verified.
 
-The package ID `0x000000E9` and part number `99535056AA` are provisional.
-Check for collisions with all packages on the target unit before installation;
-do not install if either is already used. No on-car tests have been performed.
-Only run one Android Auto+ variant at a time: process names and some system
-resources are shared. This is not a guarantee of safe parallel installation.
+The manifest declares audio priority at launch. Two builds of the same app test
+priority 2 (navigation) and 3 (telephone):
 
-Settings and logs use `AAProdigyRadioLab`, distinct from the original's
-`AAProdigy`. Settings and certificates are not automatically copied. The log is
-at `\\HDD3\\homebrew\\logs\\AAProdigyRadioLab\\view.log`.
+```
+python -m pip install ziglang
+python build.py package
+RADIO_LAB_AUDIO_PRIORITY=3 python build.py package
+```
 
-Test parked: first record the original's behavior, then test this build with
-FM and DAB, navigation prompts, music, calls and microphone. Compare the log's
-focus requests and second-output grant/release messages. Test guidance with
-the setting both enabled and disabled. A successful build alone does not prove
-that the unit will accept the package or that the audio routing works.
+Each build writes to `build/pkg/` and replaces the previous package there.
+These are mutually exclusive variants of the same package. Changing mode requires
+installing the other variant; changing it live is not implemented. First check
+how Homebrew replaces equal-version packages: do not assume it accepts them.
+
+The experimental package ID `0x000000E9` and part number `99535056AA` are
+provisional. Check both against the target unit before installation. They differ
+from upstream's but are not guaranteed free. A collision could replace another
+app. Original and lab must not run together: system objects are still shared.
+Parallel installation has not been tested on a car.
+
+Settings, USB imports and shared logs use `AAProdigyRadioLab`, distinct from
+upstream's `AAProdigy`; settings and certificates are not automatically copied.
+`guidance_over_radio = 1` is the upstream default and enables the infotainment
+request. The shared log is `\HDD3\homebrew\logs\AAProdigyRadioLab\view.log`.
+
+Test parked: first observe the original app, FM/DAB, Volvo navigation and HUD.
+For each variant record whether the app stays visible, FM/DAB continues,
+guidance is audible, the radio ducks and restores, navigation and HUD remain
+active, and an actual call and microphone work. Check `[sound]` and `[mic]`
+logs, especially priority, focus requests and output grant. A built package is
+not evidence that the unit will accept it or any behavior works.
